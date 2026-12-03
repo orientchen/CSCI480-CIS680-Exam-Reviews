@@ -10,7 +10,7 @@ Review these quizzes posted on Canvas:
 
 1. [Chapter 10 Quiz — Transaction Management and Concurrency Control (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33663669). Focus on rollback and savepoints, conflicting operations, serializability, locks, and deadlocks.
 2. [Chapter 11 Quiz — Database Performance Tuning and Query Optimization (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33735941). Focus on access paths, indexes, selectivity, and interpreting execution plans.
-3. [Chapter 12 Quiz (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33943570).
+3. [Chapter 12 Quiz (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33943570). Focus on data and processing distribution, horizontal and vertical fragmentation, distribution and transaction transparency, two-phase commit, and the CAP theorem.
 
 Also review key concepts from the later lectures and labs:
 
