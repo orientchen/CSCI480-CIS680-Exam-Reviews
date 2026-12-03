@@ -69,21 +69,21 @@ r1(A), w1(A), r2(A), w2(B), r1(B)
 | Identify conflicts, draw the precedence graph, and determine whether the schedule is conflict-serializable. | **Slide 41, §10-5c — Two-Phase Locking to Ensure Serializability.** In the example without two-phase locking, the lecture shows `T1 → T2` for A and `T2 → T1` for B. The review uses an original read/write schedule and asks you to represent those same conflicting orders as a graph. |
 | Explain what happens when T1 holds A and requests B while T2 holds B and requests A. | **Slide 42, §10-5d — Deadlocks.** The diagram shows this exact scenario. **Slide 43** covers deadlock prevention, detection, and avoidance. Chapter 10 Quiz Question 9 also reinforces deadlock detection. |
 
-### 3. Query optimization — Index selectivity
+### 3. Query performance — Bitmap indexes and I/O
 
-An Orders table has 500,000 rows and one index each on `customer_id` and `status`. An equality filter on one customer matches 20 rows. A filter on status `'shipped'` matches 400,000 rows. Compare how useful the indexes might be for the two filters when the queries retrieve full rows. Explain what evidence you would look for in MySQL `EXPLAIN` and what you would measure to test your prediction.
+A Products table has eight rows. In row order, their availability values are:
 
-**Review material:** Week 9 **Query Processing and Query Optimization**, Parts 1 and 2, supplemental notes, and [Parts 2–4 of the Index Selectivity and Query Optimization project PDF](https://github.com/orientchen/CSCI480-CIS680-Index-Optimization-Research/blob/main/project-instructions/Research_Lab_Project.pdf).
+```text
+In stock, Out of stock, In stock, Backordered, In stock, Out of stock, Backordered, In stock
+```
 
-The project compares admission-year filters that match 1%, 9%, and 90% of a 500,000-row `Students` table. Apply the same reasoning to the `Orders` example above.
+A query retrieves all rows where availability is `'In stock'`. In a bitmap for this value, use 1 for a matching row and 0 for any other row.
 
-| What to review | Where to find it in the project |
-| --- | --- |
-| Explain why an index can help when few rows match and why a table scan may be cheaper when most rows match and the query retrieves full rows. | **Parts 2 and 3 — Baseline and add an index.** Compare admission years **2020 (1%)** and **2022 (90%)** before and after adding the B-tree index on `adm_year`. |
-| Identify the evidence to look for in the execution plan. | **Parts 2–4.** Check whether MySQL chooses an index lookup or a table scan. Compare the estimated row counts in `EXPLAIN` with the actual row counts in `EXPLAIN ANALYZE`. |
-| Measure whether the index helps. | **Part 4 — Compare alternative strategies.** Compare MySQL’s automatic plan with `FORCE INDEX` and `IGNORE INDEX`. Run each strategy five times and compare median execution times. |
+- Write the eight-bit bitmap for `'In stock'` and identify the matching row positions.
+- Explain how the DBMS can use the bitmap to locate matching rows. If the query needs full rows, what data might the DBMS still need to read?
+- Explain why reading fewer data blocks from disk can improve query performance.
 
-[Guided experiments and measurement instructions](https://github.com/orientchen/CSCI480-CIS680-Index-Optimization-Research#2-conduct-the-guided-experiments-parts-24-of-the-pdf)
+**Review material:** Chapter 11 Quiz, **Question 2** (bitmap indexes), **Question 3** (I/O operations), and **Question 8** (buffer cache).
 
 ### 4. OLAP — Grouping and summaries
 
