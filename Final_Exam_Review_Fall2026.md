@@ -62,7 +62,12 @@ r1(A), w1(A), r2(A), w2(B), r1(B)
 - Determine whether the schedule is conflict-serializable.
 - Separately, suppose T1 holds an exclusive lock on A and requests B, while T2 holds an exclusive lock on B and requests A. Explain what happens and how the database can resolve it.
 
-**Review material:** Week 8 updated lecture **Transaction Management and Concurrency Control**, Chapter 10 Quiz, and assigned Chapter 10 problems.
+**Review material:** [Week 8 updated lecture — Transaction Management and Concurrency Control (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33668793), Chapter 10 Quiz, and assigned Chapter 10 problems.
+
+| What to review | Where to find it in the lecture |
+| --- | --- |
+| Identify conflicts, draw the precedence graph, and determine whether the schedule is conflict-serializable. | **Slide 41, §10-5c — Two-Phase Locking to Ensure Serializability.** In the example without two-phase locking, the lecture shows `T1 → T2` for A and `T2 → T1` for B. The review uses an original read/write schedule and asks you to represent those same conflicting orders as a graph. |
+| Explain what happens when T1 holds A and requests B while T2 holds B and requests A. | **Slide 42, §10-5d — Deadlocks.** The diagram shows this exact scenario. **Slide 43** covers deadlock prevention, detection, and avoidance. Chapter 10 Quiz Question 9 also reinforces deadlock detection. |
 
 ### 3. Query optimization — Index selectivity
 
