@@ -71,7 +71,7 @@ r1(A), w1(A), r2(A), w2(B), r1(B)
 
 ### 3. Query optimization — Indexes and access-plan costs
 
-Consider the following query on a `Customer` table with 10,000 rows. The `membership_status` column has two possible values, and `postal_code` has many distinct values. There are 500 customers in postal code `'53144'`, and 200 of those customers have active memberships.
+Consider the following query on a `Customer` table with 10,000 rows. The `membership_status` column has two possible values, and `postal_code` has many distinct values. There are 4,000 active customers in the table. There are 500 customers in postal code `'53144'`, and 200 of those customers have active memberships.
 
 ```sql
 SELECT last_name, first_name, postal_code, membership_status
@@ -90,6 +90,29 @@ ORDER BY last_name, first_name;
 | B — Postal-code index | Read 500 matching index entries at one cost unit per entry. Fetch and check the corresponding 500 table rows at one cost unit per row. Sort the qualifying rows at one cost unit per row. |
 
 Use this simplified cost model for the comparison. Both plans include a sort.
+
+**Worked solution**
+
+`membership_status` has lower data sparsity because it has only two distinct values. The postal-code filter matches **500 of 10,000 rows (5%)**, while the active-status filter matches **4,000 of 10,000 rows (40%)**. The postal-code filter is more selective.
+
+```sql
+CREATE INDEX idx_customer_postal_code ON Customer (postal_code);
+
+CREATE INDEX idx_customer_name ON Customer (last_name, first_name);
+```
+
+The first index supports the postal-code filter. The composite index matches the `ORDER BY` columns. The two plans in this exercise both use an explicit sort.
+
+Both plans apply both filters before sorting, so **200 rows** reach the sort in either plan.
+
+| Cost component | Plan A — Full table scan | Plan B — Postal-code index |
+| --- | ---: | ---: |
+| Read matching index entries | 0 | 500 |
+| Read and filter table rows | 10,000 | 500 |
+| Sort qualifying rows | 200 | 200 |
+| **Total estimated cost** | **10,200** | **1,200** |
+
+**Plan B is cheaper by 9,000 cost units** under the stated model. The index reduces the number of table rows examined from 10,000 to 500.
 
 **Review material:** **Chapter 11 Problems 1–2** for data sparsity and index definitions, and **Chapter 11 Problem 3** for comparing a full scan with an index-based access plan. In **Week 9 Query Processing and Query Optimization**, see **Part 1, slide 20** for data sparsity and **Part 2, slides 10 and 20** for plan costs and index selectivity.
 
