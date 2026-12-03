@@ -31,7 +31,24 @@ Assume accounts A and B start with balances of 100 and 40. In one PostgreSQL tra
 - Identify the changes undone by the rollback.
 - Explain how you would handle the failed credit if the two updates must succeed together.
 
-**Review material:** Week 8 updated lecture **Transaction Management and Concurrency Control** and DataCamp **Part 2 — Rolling Back and Savepoints**.
+**Worked solution**
+
+Write down the balances **at the moment the savepoint is created**. Those are the balances you return to when you roll back to `s1`.
+
+| Step | A | B |
+| --- | ---: | ---: |
+| Start the transaction | 100 | 40 |
+| Subtract 30 from A | 70 | 40 |
+| Create savepoint `s1` | **70** | **40** |
+| Add 30 to B | 70 | 70 |
+| `ROLLBACK TO SAVEPOINT s1;` | 70 | 40 |
+| `COMMIT;` | **70** | **40** |
+
+The rollback undoes **B’s credit** because it happened after `s1`. A’s debit happened before `s1`, so `COMMIT` makes that debit permanent.
+
+For the last part, treat the transfer as **all or nothing**. If the credit to B fails, issue a full `ROLLBACK;` before committing. That also undoes A’s debit, leaving **A = 100 and B = 40**. This is transaction atomicity.
+
+**Review material:** Week 8 updated lecture **Transaction Management and Concurrency Control** and DataCamp **Part 2 — Rolling Back and Savepoints** in [Transactions and Error Handling in PostgreSQL](https://app.datacamp.com/learn/courses/transactions-and-error-handling-in-postgresql).
 
 ### 2. Concurrency — Conflicts and serializability
 
