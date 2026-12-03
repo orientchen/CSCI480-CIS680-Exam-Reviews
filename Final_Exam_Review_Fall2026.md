@@ -120,7 +120,7 @@ Both plans apply both filters before sorting, so **200 rows** reach the sort in 
 
 Given `Sales(region, category, amount)`, use PostgreSQL to compute total sales by region and category, by region alone, and across all rows. Use `ROLLUP` or `GROUPING SETS`. Explain what additional subtotal `CUBE(region, category)` would produce and how `GROUPING()` identifies subtotal rows. If the totals are stored in a materialized view, explain what must happen after new sales are loaded.
 
-**Review material:** Week 10 [Data Warehousing and OLAP Technology (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33743104), the OLAP and Data Warehousing assignment, and the [PostgreSQL OLAP labs](https://github.com/orientchen/Advanced-Databases-OLAP).
+**Review material:** Week 10 **lecture** [Data Warehousing and OLAP Technology (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33743104), the OLAP and Data Warehousing assignment, and the [PostgreSQL OLAP labs](https://github.com/orientchen/Advanced-Databases-OLAP).
 
 | What Question 4 asks | Where to review |
 | --- | --- |
