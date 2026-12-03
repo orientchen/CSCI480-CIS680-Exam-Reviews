@@ -73,7 +73,17 @@ r1(A), w1(A), r2(A), w2(B), r1(B)
 
 An Orders table has 500,000 rows and one index each on `customer_id` and `status`. An equality filter on one customer matches 20 rows. A filter on status `'shipped'` matches 400,000 rows. Compare how useful the indexes might be for the two filters when the queries retrieve full rows. Explain what evidence you would look for in MySQL `EXPLAIN` and what you would measure to test your prediction.
 
-**Review material:** Week 9 **Query Processing and Query Optimization**, Parts 1 and 2, supplemental notes, and the [Index Selectivity and Query Optimization project](https://github.com/orientchen/CSCI480-CIS680-Index-Optimization-Research).
+**Review material:** Week 9 **Query Processing and Query Optimization**, Parts 1 and 2, supplemental notes, and [Parts 2–4 of the Index Selectivity and Query Optimization project PDF](https://github.com/orientchen/CSCI480-CIS680-Index-Optimization-Research/blob/main/project-instructions/Research_Lab_Project.pdf).
+
+The project compares admission-year filters that match 1%, 9%, and 90% of a 500,000-row `Students` table. Apply the same reasoning to the `Orders` example above.
+
+| What to review | Where to find it in the project |
+| --- | --- |
+| Explain why an index can help when few rows match and why a table scan may be cheaper when most rows match and the query retrieves full rows. | **Parts 2 and 3 — Baseline and add an index.** Compare admission years **2020 (1%)** and **2022 (90%)** before and after adding the B-tree index on `adm_year`. |
+| Identify the evidence to look for in the execution plan. | **Parts 2–4.** Check whether MySQL chooses an index lookup or a table scan. Compare the estimated row counts in `EXPLAIN` with the actual row counts in `EXPLAIN ANALYZE`. |
+| Measure whether the index helps. | **Part 4 — Compare alternative strategies.** Compare MySQL’s automatic plan with `FORCE INDEX` and `IGNORE INDEX`. Run each strategy five times and compare median execution times. |
+
+[Guided experiments and measurement instructions](https://github.com/orientchen/CSCI480-CIS680-Index-Optimization-Research#2-conduct-the-guided-experiments-parts-24-of-the-pdf)
 
 ### 4. OLAP — Grouping and summaries
 
