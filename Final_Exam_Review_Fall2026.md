@@ -69,21 +69,29 @@ r1(A), w1(A), r2(A), w2(B), r1(B)
 | Identify conflicts, draw the precedence graph, and determine whether the schedule is conflict-serializable. | **Slide 41, §10-5c — Two-Phase Locking to Ensure Serializability.** In the example without two-phase locking, the lecture shows `T1 → T2` for A and `T2 → T1` for B. The review uses an original read/write schedule and asks you to represent those same conflicting orders as a graph. |
 | Explain what happens when T1 holds A and requests B while T2 holds B and requests A. | **Slide 42, §10-5d — Deadlocks.** The diagram shows this exact scenario. **Slide 43** covers deadlock prevention, detection, and avoidance. Chapter 10 Quiz Question 9 also reinforces deadlock detection. |
 
-### 3. Query performance — Bitmap indexes and I/O
+### 3. Query optimization — Indexes and access-plan costs
 
-A Products table has eight rows. In row order, their availability values are:
+Consider the following query on a `Customer` table with 10,000 rows. The `membership_status` column has two possible values, and `postal_code` has many distinct values. There are 500 customers in postal code `'53144'`, and 200 of those customers have active memberships.
 
-```text
-In stock, Out of stock, In stock, Backordered, In stock, Out of stock, Backordered, In stock
+```sql
+SELECT last_name, first_name, postal_code, membership_status
+FROM Customer
+WHERE membership_status = 'Active' AND postal_code = '53144'
+ORDER BY last_name, first_name;
 ```
 
-A query retrieves all rows where availability is `'In stock'`. In a bitmap for this value, use 1 for a matching row and 0 for any other row.
+- Which filter column has lower data sparsity? Explain which filter is the better candidate for a single-column index in this query.
+- Write one `CREATE INDEX` statement for the more selective filter and one for a separate composite index that matches the `ORDER BY` columns.
+- Compare the two plans below. Show the number of rows passed to the sort and the total estimated cost of each plan. Which plan is cheaper under the stated assumptions?
 
-- Write the eight-bit bitmap for `'In stock'` and identify the matching row positions.
-- Explain how the DBMS can use the bitmap to locate matching rows. If the query needs full rows, what data might the DBMS still need to read?
-- Explain why reading fewer data blocks from disk can improve query performance.
+| Plan | Steps and estimated costs |
+| --- | --- |
+| A — Full table scan | Read and filter all 10,000 rows at one cost unit per row. Sort the qualifying rows at one cost unit per row. |
+| B — Postal-code index | Read 500 matching index entries at one cost unit per entry. Fetch and check the corresponding 500 table rows at one cost unit per row. Sort the qualifying rows at one cost unit per row. |
 
-**Review material:** Chapter 11 Quiz, **Question 2** (bitmap indexes), **Question 3** (I/O operations), and **Question 8** (buffer cache).
+Use this simplified cost model for the comparison. Both plans include a sort.
+
+**Review material:** **Chapter 11 Problems 1–2** for data sparsity and index definitions, and **Chapter 11 Problem 3** for comparing a full scan with an index-based access plan. In **Week 9 Query Processing and Query Optimization**, see **Part 1, slide 20** for data sparsity and **Part 2, slides 10 and 20** for plan costs and index selectivity.
 
 ### 4. OLAP — Grouping and summaries
 
