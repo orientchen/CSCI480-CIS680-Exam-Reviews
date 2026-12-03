@@ -9,8 +9,8 @@ The final exam review focuses on Weeks 8–14 and excludes topics already tested
 Review these quizzes posted on Canvas:
 
 1. [Chapter 10 Quiz — Transaction Management and Concurrency Control (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33663669). Focus on rollback and savepoints, conflicting operations, serializability, locks, and deadlocks.
-2. Chapter 11 Quiz — Database Performance Tuning and Query Optimization. Focus on access paths, indexes, selectivity, and interpreting execution plans.
-3. Chapter 12 Quiz.
+2. [Chapter 11 Quiz — Database Performance Tuning and Query Optimization (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33735941). Focus on access paths, indexes, selectivity, and interpreting execution plans.
+3. [Chapter 12 Quiz (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33943570).
 
 Also review key concepts from the later lectures and labs:
 
