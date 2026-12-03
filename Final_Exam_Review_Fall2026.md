@@ -143,6 +143,12 @@ A search returns 5 documents, 3 of which are relevant. There are 6 relevant docu
 
 **Review material:** Week 12 **Information Retrieval** lecture and **Homework: Text Retrieval**, plus the [Term Weighting notebook](https://github.com/orientchen/Advanced-Databases-Frequent-Patterns/blob/main/Text-Retrieval-Term-Weighting.ipynb) and the [Similarity and Retrieval Effectiveness notebook](https://github.com/orientchen/Advanced-Databases-Frequent-Patterns/blob/main/Text-Retrieval-Similarity-and-Effectiveness.ipynb).
 
+| What Question 6 asks | Where to review |
+| --- | --- |
+| Compute TF-IDF using raw term counts. | **Term Weighting notebook, Sections 1, 3, and 4** cover raw TF, IDF, and how to combine them. |
+| Explain how cosine similarity ranks documents using complete vectors. | **Similarity and Effectiveness notebook, Sections 1 and 3** cover shared vocabulary order and cosine similarity. The worked example in Section 1 ranks three documents for one query. |
+| Compute precision and recall. | **Similarity and Effectiveness notebook, Section 4** gives the formulas and a worked example. **Section 5, Practice Question 3** is the closest practice problem. |
+
 ### 7. Neo4j — Cypher patterns
 
 Assume the graph contains `(:Student)-[:ENROLLED_IN]->(:Course)`. Write a Cypher query that returns each student and the titles of their courses, including students with no enrollments. Explain how the results would change if you used a required match for the enrollment pattern.
