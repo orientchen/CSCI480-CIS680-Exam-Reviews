@@ -122,6 +122,13 @@ Given `Sales(region, category, amount)`, use PostgreSQL to compute total sales b
 
 **Review material:** Week 10 **Data Warehousing and OLAP Technology**, the OLAP and Data Warehousing assignment, and the [PostgreSQL OLAP labs](https://github.com/orientchen/Advanced-Databases-OLAP).
 
+| What Question 4 asks | Where to review |
+| --- | --- |
+| Produce region-and-category totals, region subtotals, and a grand total. | **Slide 28 — The ROLLUP Extension.** The lecture example shows how `ROLLUP` removes grouping columns from right to left. |
+| Identify the extra subtotal from `CUBE`. | **Slides 27 and 29 — The CUBE operator and The CUBE Extension.** The examples show how `CUBE` generates all grouping combinations. |
+| Use `GROUPING()` to identify subtotal rows. | **PostgreSQL OLAP lab.** Practice using `GROUPING()` to recognize subtotal rows in SQL output. |
+| Explain what happens after new sales are loaded. | **Slides 30–31 — Materialized Views.** Review when stored totals need to be refreshed. |
+
 ### 5. Data mining — Frequent itemsets and association rules
 
 Suppose four baskets contain `{bread, milk}`, `{bread, eggs}`, `{bread, milk, eggs}`, and `{milk}`. Compute the support of `{bread, milk}` and the confidence and lift of the rule `bread → milk`. Determine whether the itemset meets a 50% minimum support threshold and explain what the lift says about the rule.
