@@ -134,7 +134,7 @@ Given `Sales(region, category, amount)`, use PostgreSQL to compute total sales b
 
 Suppose four baskets contain `{bread, milk}`, `{bread, eggs}`, `{bread, milk, eggs}`, and `{milk}`. Compute the support of `{bread, milk}` and the confidence and lift of the rule `bread → milk`. Determine whether the itemset meets a 50% minimum support threshold and explain what the lift says about the rule.
 
-**Review material:** Week 11 **Knowledge Discovery and the KDD Process**, **Data Mining, Association Rules, and SQL**, and the [FP-Growth practice notebook](https://github.com/orientchen/Advanced-Databases-Frequent-Patterns/blob/main/Mining-Frequent-Patterns-Progressive-Student.ipynb).
+**Review material:** [Week 11 lecture — Knowledge Discovery and the KDD Process (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33781158), [Week 11 lecture — Data Mining, Association Rules, and SQL (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33781185), and the [FP-Growth practice notebook](https://github.com/orientchen/Advanced-Databases-Frequent-Patterns/blob/main/Mining-Frequent-Patterns-Progressive-Student.ipynb).
 
 ### 6. Information retrieval — Ranking and effectiveness
 
