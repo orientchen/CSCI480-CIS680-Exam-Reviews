@@ -48,7 +48,7 @@ The rollback undoes **B’s credit** because it happened after `s1`. A’s debit
 
 For the last part, treat the transfer as **all or nothing**. If the credit to B fails, issue a full `ROLLBACK;` before committing. That also undoes A’s debit, leaving **A = 100 and B = 40**. This is transaction atomicity.
 
-**Review material:** Week 8 updated lecture **Transaction Management and Concurrency Control** and DataCamp **Part 2 — Rolling Back and Savepoints** in [Transactions and Error Handling in PostgreSQL](https://app.datacamp.com/learn/courses/transactions-and-error-handling-in-postgresql).
+**Review material:** Week 8 updated lecture **Transaction Management and Concurrency Control** and DataCamp **Part 2 — Rolling Back and Savepoints**, [Exercise 6 — Rolling back with a savepoint](https://app.datacamp.com/campus/courses/transactions-and-error-handling-in-postgresql/rolling-back-and-savepoints?ex=6).
 
 ### 2. Concurrency — Conflicts and serializability
 
