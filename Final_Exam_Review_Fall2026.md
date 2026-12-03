@@ -115,7 +115,7 @@ Both plans apply both filters before sorting, so **200 rows** reach the sort in 
 
 **Plan B is cheaper by 9,000 cost units** under the stated model. The index reduces the number of table rows examined from 10,000 to 500.
 
-**Review material:** [Chapter 11 Problems 1–2 (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33735943) for data sparsity and index definitions, and [Chapter 11 Problem 3 (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33735945) for comparing a full scan with an index-based access plan. In **Week 9 Query Processing and Query Optimization**, see **Part 1, slide 20** for data sparsity and **Part 2, slides 10 and 20** for plan costs and index selectivity.
+**Review material:** [Chapter 11 Problems 1–2 (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33735943) for data sparsity and index definitions, and [Chapter 11 Problem 3 (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33735945) for comparing a full scan with an index-based access plan. In [Week 9 lecture — Query Processing and Query Optimization (Canvas)](https://uwpks.instructure.com/courses/853742/modules/items/33699622), see **Part 1, slide 20** for data sparsity and **Part 2, slides 10 and 20** for plan costs and index selectivity.
 
 ### 4. OLAP — Grouping and summaries
 
